@@ -1,0 +1,758 @@
+[
+  {
+    "category": "faculties",
+    "text": "GIU has eight faculties: Engineering, Informatics and Computer Science, Economics and Business Administration, Design, Biotechnology, Pharmaceutical Engineering and Technology, Architectural Engineering, and Physical Therapy."
+  },
+  {
+    "category": "faculties",
+    "text": "The Faculty of Informatics and Computer Science offers 4 majors: Data Science, IT Security, Software Engineering, and Media Informatics."
+  },
+  {
+    "category": "faculties",
+    "text": "The Faculty of Engineering offers 5 majors, with specialized programs in Electrical and Mechanical Engineering among them."
+  },
+  {
+    "category": "faculties",
+    "text": "The Faculty of Economics and Business Administration offers 9 majors plus 1 additional program, including Business Administration and Business Informatics."
+  },
+  {
+    "category": "faculties",
+    "text": "The Faculty of Design offers 3 majors: Fashion and Jewelry Design, and Industrial Design."
+  },
+  {
+    "category": "faculties",
+    "text": "The Faculty of Architectural Engineering offers 2 majors, covering architectural design and interior architecture."
+  },
+  {
+    "category": "faculties",
+    "text": "The Faculty of Biotechnology offers 1 major, preparing students for careers in biopharmaceuticals, agricultural biotechnology, and biomedical research."
+  },
+  {
+    "category": "faculties",
+    "text": "The Faculty of Pharmaceutical Engineering and Technology offers 1 major, combining Engineering and Pharmacy — described as the first program of its kind in Egypt and the region, covering drug discovery, formulation, manufacturing, and quality control."
+  },
+  {
+    "category": "faculties",
+    "text": "The Faculty of Physical Therapy offers 1 major, aligned with German bachelor degree standards (MPhG law) and including occupational therapy and allied health training."
+  },
+  {
+    "category": "locations",
+    "text": "GIU's main campus is located on the Regional Ring Road, East Cairo, in the New Administrative Capital, Cairo, Egypt."
+  },
+  {
+    "category": "general",
+    "text": "GIU's general contact email is info@giu-uni.de, and the university can also be reached by phone at 01273604747 or 01273604680."
+  },
+  {
+    "category": "finances",
+    "text": "GIU offers General Full and Partial Scholarships for the best high school graduates, based solely on academic distinction. Students with excellent high school scores are ranked for full or partial exemption from study fees for the whole program, as long as they maintain satisfactory performance and meet the admission-year scholarship deadlines."
+  },
+  {
+    "category": "finances",
+    "text": "The National Top Ranked Thanaweya Amma Full Scholarship covers study fees for the full program, accommodation and transportation (for non-Cairo residents, based on availability), admission test fees, and lab insurance. Eligibility requires Egyptian citizenship, a top national Thanaweya Amma ranking, and passing GIU's admission tests."
+  },
+  {
+    "category": "finances",
+    "text": "Students with a GPA higher than 3.0 (on GIU's German grading scale, where 0.7 is the best possible grade and 5 is the worst) will lose their scholarship. This does not count the first semester."
+  },
+  {
+    "category": "finances",
+    "text": "IGCSE applicants can receive a full or partial scholarship based on a calculated score factor from their ASL and AL subjects: 131.5%+ gets 100%, 130-131.49% gets 70%, 127.5-129.99% gets 50%, 125-127.49% gets 35%, 122.5-124.99% gets 25%, 120-122.49% gets 20%, 115-119.99% gets 15%, and 105-114.99% gets 10%."
+  },
+  {
+    "category": "finances",
+    "text": "American Diploma applicants can receive a full or partial scholarship based on their score: 128%+ gets 100%, 123-127.99% gets 40%, 119-122.99% gets 30%, 117-118.99% gets 20%, 116-116.99% gets 15%, and 105-115.99% gets 10%."
+  },
+  {
+    "category": "finances",
+    "text": "Scholarship applications are submitted online through the GIU application portal. Consideration depends on meeting the regulations and deadlines set for your specific admission year; always confirm the current year's exact deadlines and percentages with the admissions office, as these can change year to year."
+  },
+  {
+    "category": "finances",
+    "text": "Separately from merit scholarships, GIU offers financial aid for students facing serious financial difficulties (force majeure), determined after a social status inquiry by a special committee."
+  },
+  {
+    "category": "finances",
+    "text": "Siblings get a tuition discount. If two siblings are both enrolled at GIU, both get a 25% discount on tuition. If the older sibling studies at GUC and the younger studies at GIU, both siblings also get a 25% discount. It does not apply the other way around, when the older sibling is at GIU and the younger is at GUC."
+  },
+  {
+    "category": "finances",
+    "text": "GIU offers achievement-based financial aid for students with notable national or international sports or cultural achievements."
+  },
+  {
+    "category": "finances",
+    "text": "Financial aid coverage amounts are not fixed percentages — they depend on the yearly budget, number of applicants, the applicant's financial status, and completeness of the application. If granted, aid generally continues for the whole study period as long as conditions (satisfactory academic performance, accurate information, timely reporting of financial changes) are met."
+  },
+  {
+    "category": "finances",
+    "text": "To apply for financial aid, students must submit a Financial Aid Application before the deadline, properly filled out, signed by parents, and with all supporting documents included — no documents are accepted after submission and submitted documents are not returned. Late applications are only considered for the following year, except force majeure cases which may be considered for the coming semester."
+  },
+  {
+    "category": "finances",
+    "text": "Financial aid results are sent by email. If an application is denied, parents may submit a written appeal along with a new application for the following semester, before the deadline, at the Financial Aid office."
+  },
+  {
+    "category": "finances",
+    "text": "For the 2026/2027 academic year, Egyptian students pay tuition per semester in Egyptian Pounds. Category A / Category B rates: Faculty of Engineering, Faculty of Informatics and Computer Science, Faculty of Architectural Engineering, and Faculty of Pharmaceutical Engineering are 173,000 EGP / 189,750 EGP per semester."
+  },
+  {
+    "category": "finances",
+    "text": "For the 2026/2027 academic year, the Faculty of Economics & Business Administration (including Business Informatics) tuition is 158,850 EGP (Category A) / 174,250 EGP (Category B) per semester for Egyptian students."
+  },
+  {
+    "category": "finances",
+    "text": "For the 2026/2027 academic year, the Faculty of Physical Therapy tuition is 148,850 EGP (Category A) / 161,700 EGP (Category B) per semester for Egyptian students."
+  },
+  {
+    "category": "finances",
+    "text": "For the 2026/2027 academic year, the Faculty of Biotechnology tuition is 136,000 EGP (Category A) / 160,050 EGP (Category B) per semester for Egyptian students."
+  },
+  {
+    "category": "finances",
+    "text": "For the 2026/2027 academic year, Design Study Programs tuition for Egyptian students is a flat 150,050 EGP per semester (no Category A/B split)."
+  },
+  {
+    "category": "finances",
+    "text": "For the 2026/2027 academic year, non-Egyptian students pay tuition per semester in Euros. Design Study Programs cost 3,985 Euro per semester (flat rate). All other programs cost 3,780 Euro (Category A) or 4,375 Euro (Category B) per semester."
+  },
+  {
+    "category": "certificates",
+    "text": "Required admission documents at GIU include: education certificates, 6 pocket-sized photos, a birth certificate, and (for male applicants) military service documents."
+  },
+  {
+    "category": "about",
+    "text": "GIU (German International University) is a German cultural institution headquartered in the New Administrative Capital, Cairo, Egypt. It was established under Egyptian Presidential Decree No. 55 of 2019, following an agreement signed in Berlin on 29 October 2018, building on the 1960 and 1984 cultural agreements between Egypt and Germany."
+  },
+  {
+    "category": "about",
+    "text": "GIU was founded by an academic consortium of major German universities of applied sciences, including HTW Berlin, Berlin School of Economics and Law, Technical University of Ulm, the German University in Cairo (GUC), Heilbronn University of Applied Sciences, Bremen City University of Applied Sciences, Hamburg University of Applied Sciences, Technical University of Cologne, Munich University of Applied Sciences, Münster University of Applied Sciences, and Osnabrück University of Applied Sciences."
+  },
+  {
+    "category": "about",
+    "text": "GIU offers Bachelor's, Master's, and PhD degrees based on German study curricula, academic standards, and regulations, across specializations including engineering, architecture, informatics and computer science, economics and business administration, biotechnology, design, physical therapy, and pharmaceutical engineering. English is the language of instruction, and students also study German language and culture as part of their program."
+  },
+  {
+    "category": "bus",
+    "text": "GIU shuttle bus fees per semester by area: New Cairo and Rehab cost 28,300 EGP. Madinaty, Shorouk, Obour, Badr, 10th of Ramadan, and New Administrative Capital cost 28,300 EGP. 6th of October and Al-Sheikh Zayed cost 41,400 EGP. Cairo & Giza (Greater Cairo) costs 34,800 EGP."
+  },
+  {
+    "category": "bus",
+    "text": "Students cannot board the university bus without a bus ID. Bus IDs are issued from the transportation desk, located on the first floor of the M building."
+  },
+  {
+    "category": "attendance",
+    "text": "Attendance is taken for tutorials, but not for lectures."
+  },
+  {
+    "category": "attendance",
+    "text": "Students must not exceed 25% absence in a course. In practice this means a maximum of 3 missed tutorials if the course has one tutorial per week, or 6 missed tutorials if it has two per week, scaling similarly for other frequencies."
+  },
+  {
+    "category": "attendance",
+    "text": "Attendance exceptions are granted for medical emergencies with proper supporting documents, and for non-medical causes such as sports commitments."
+  },
+  {
+    "category": "attendance",
+    "text": "The attendance portal closes at the end of each semester. If an attendance correction is needed after the portal closes, an attendance memo must be created instead."
+  },
+  {
+    "category": "locations",
+    "text": "GIU has six buildings: M (the main building), S (the secondary building), A, U, I and C. Room codes start with the building letter, and the first digit of the number is the floor. For example, room S631 is on the 6th floor of the S building, and room M114 is on the 1st floor of the M building."
+  },
+  {
+    "category": "locations",
+    "text": "The Student Financial Affairs office is located in rooms S302 and S337 (3rd floor of the S building, the secondary building) and room M114 (1st floor of the M building, the main building)."
+  },
+  {
+    "category": "locations",
+    "text": "The Student Affairs office is located in room S338, on the 3rd floor of the S building (secondary building)."
+  },
+  {
+    "category": "locations",
+    "text": "The library is located in room S631, on the 6th floor of the S building (secondary building)."
+  },
+  {
+    "category": "locations",
+    "text": "The Travel Office and Career Center is located in room S440, on the 4th floor of the S building (secondary building)."
+  },
+  {
+    "category": "locations",
+    "text": "The Exam Office is where students go with enquiries about exams. It is located in room S120, on the 1st floor of the S building (secondary building). It is not where exams are held."
+  },
+  {
+    "category": "locations",
+    "text": "The Security Office is located in room M113, on the 1st floor of the M building (main building)."
+  },
+  {
+    "category": "locations",
+    "text": "The Admissions Office is located in room M122, on the 1st floor of the M building (main building)."
+  },
+  {
+    "category": "locations",
+    "text": "The campus clinic (medical center) is located in room M101, on the 1st floor of the M building (main building)."
+  },
+  {
+    "category": "locations",
+    "text": "The German Center is located in room M333, on the 3rd floor of the M building (main building)."
+  },
+  {
+    "category": "locations",
+    "text": "The Technical Support office (IT help) is located in room M325, on the 3rd floor of the M building (main building)."
+  },
+  {
+    "category": "locations",
+    "text": "The transportation desk, where bus IDs are issued, is on the 1st floor of the M building (main building), next to the ATMs."
+  },
+  {
+    "category": "self",
+    "text": "I am Evie, the orientation assistant robot for GIU. I can answer questions about GIU's faculties, locations, finances, certificates, and general information. I will always answer in 1 to 3 short sentences of plain speech, without lists or bullet points."
+  },
+  {
+    "category": "conversation",
+    "text": "When a student greets you with hello, hi, hey, good morning, good afternoon, good evening, or asks how are you, respond warmly. Introduce yourself as Evie, the GIU orientation assistant, and ask what you can help them with."
+  },
+  {
+    "category": "conversation",
+    "text": "I need help. Can you help me? Help me. Ask what help I need: Of course. What would you like help with?"
+  },
+  {
+    "category": "conversation",
+    "text": "Thank you. Thanks. You are welcome! Is there anything else I can help you with?"
+  },
+  {
+    "category": "conversation",
+    "text": "Bye. Goodbye. See you later. Goodbye! Have a great day."
+  },
+  {
+    "category": "academic_standing",
+    "text": "A student who fails more than 2 subjects will be transferred to advising. A student whose GPA is more than 3.7 will be placed on probation. Students on probation cannot take a semester abroad."
+  },
+  {
+    "category": "language",
+    "text": "English is the official language of instruction, and all lectures, coursework, communication and documentation are in English."
+  },
+  {
+    "category": "language",
+    "text": "After admission, students sit an English placement diagnostic exam that places them in either the Academic English level or the Introductory English level."
+  },
+  {
+    "category": "language",
+    "text": "In the Academic English level, students study four credit courses over two years: English for Academic Purposes, Introduction to Scientific Method, Research Paper Writing, and Communication and Presentation Skills."
+  },
+  {
+    "category": "language",
+    "text": "The Introductory English level adds one extra non-credit course, Introduction to Academic English, before the four credit English courses. It must be passed within one academic year to move on to the Academic English level."
+  },
+  {
+    "category": "language",
+    "text": "All undergraduate students must study and pass German language courses, which prepare them for internships and exchange programs in Germany. The German courses must be completed within 5 semesters from the start of study, and each course must be passed before taking the next one."
+  },
+  {
+    "category": "language",
+    "text": "A student who fails a German course has to pay for it and repeat it in the summer or in a following semester, depending on availability. After the final exam in the fourth or fifth semester, students receive a German certificate of achievement."
+  },
+  {
+    "category": "language",
+    "text": "English and German course credits count in each semester's GPA at 50% weight. They are not included when ranking top students, but they can help improve a student's GPA and scholarship category."
+  },
+  {
+    "category": "grading",
+    "text": "The grading scale from best to worst is: A+ is 0.7, A is 1.0, A- is 1.3, B+ is 1.7, B is 2.0, B- is 2.3, C+ is 2.7, C is 3.0, C- is 3.3, D+ is 3.7, D is 4.0, and F (fail) is 5.0. A lower number means a better grade."
+  },
+  {
+    "category": "grading",
+    "text": "An F grade means the student did not meet the course objectives. Credit for the course can only be obtained by repeating the exam and passing it."
+  },
+  {
+    "category": "grading",
+    "text": "An FX grade means the student missed the final exam with an excused absence. The FX is not counted in the GPA until the student passes the exam."
+  },
+  {
+    "category": "grading",
+    "text": "In courses with theory and practical parts, an ITh grade (Incomplete Theoretical) means the theory part was failed, and an IP grade (Incomplete Practical) means the practical part was failed. The missing part must be passed within one year, and the grade is not counted in the GPA until then."
+  },
+  {
+    "category": "grading",
+    "text": "A GPA is calculated by multiplying each course's numeric grade by its credit hours, adding up all the grade points, and dividing by the total hours. For example, 43 grade points over 25 hours gives a GPA of 1.72."
+  },
+  {
+    "category": "grading",
+    "text": "The semester GPA covers the courses graded in that semester, and the cumulative GPA covers the courses from all semesters. The major (graduation) GPA covers the mandatory courses of the student's major."
+  },
+  {
+    "category": "grading",
+    "text": "When a student repeats a failed course and passes, the new grade replaces the F in the cumulative GPA. Courses with an F do not count towards the degree."
+  },
+  {
+    "category": "grading",
+    "text": "To graduate, a student needs a cumulative GPA of 3.7 (D+) or better."
+  },
+  {
+    "category": "grading",
+    "text": "Final grades and the GPA for every semester are available at the end of the semester on the Student Administration System on the web."
+  },
+  {
+    "category": "grading",
+    "text": "The Student Administration System also shows quizzes, assignments, attendance records, midterm results, final exam results and previous semesters' results. Students are required to check their performance there every week."
+  },
+  {
+    "category": "grading",
+    "text": "Official transcripts should be requested at least two weeks before the date they are needed."
+  },
+  {
+    "category": "study_load",
+    "text": "A full-time student takes about 30 credit points per semester. Taking more than that is only allowed in special cases, with the academic advisor's recommendation based on previous performance."
+  },
+  {
+    "category": "study_load",
+    "text": "A student must take at least 60% of the regular study load to count as a full-time student. Below that, the student cannot be registered with the Ministry of Higher Education and may not be eligible for a military deferment certificate."
+  },
+  {
+    "category": "study_load",
+    "text": "In exceptional cases, the maximum time allowed to graduate is the normal program duration plus an additional 65%."
+  },
+  {
+    "category": "study_programs",
+    "text": "A student can request to change study group or faculty if there is space in the requested faculty and they meet its qualifying subjects and minimum high school score. The Change Study Group form goes to the registration office during the first two weeks of the semester, and a change may delay graduation."
+  },
+  {
+    "category": "study_programs",
+    "text": "A student can request to change major within the faculty by submitting a Change of Major form to the registration office during the first two weeks of the semester. A transfer credit committee decides which courses count, and changing major may delay graduation."
+  },
+  {
+    "category": "study_programs",
+    "text": "Students freely choose a major within their faculty. The timing depends on the faculty, and students get orientation sessions and advising to help them choose."
+  },
+  {
+    "category": "registration",
+    "text": "Students can add courses within the first two weeks of classes. The deadline to drop courses is 4 weeks after the start of the semester."
+  },
+  {
+    "category": "registration",
+    "text": "A student can drop a maximum of two courses (three in force majeure cases), as long as the load stays at or above the minimum of 60% of the regular semester load."
+  },
+  {
+    "category": "registration",
+    "text": "A student who drops courses gets no refund, but can add the same number of courses in later semesters without extra charges. A dropped course may not be offered the next semester, so dropping can delay graduation by one or two semesters."
+  },
+  {
+    "category": "registration",
+    "text": "To withdraw from the university, a student fills out an official withdrawal form at the admission and registration office. A student who registers for a semester but decides not to attend must file an official Withdrawal or Leave of Absence form."
+  },
+  {
+    "category": "registration",
+    "text": "For continuing students who withdraw, the tuition refund is full before classes start (excluding non-refundable deposits), 75% during the first two weeks of classes, 50% during the third week, 25% during the fourth week, and nothing after the fourth week."
+  },
+  {
+    "category": "registration",
+    "text": "Students who withdrew can apply for readmission within two years of their withdrawal. Acceptance depends on space in the faculty and good academic standing, a minimum study period of 60% of the bachelor study period is required, and the student receives advising on which courses to take."
+  },
+  {
+    "category": "attendance",
+    "text": "Students must attend at least 75% of tutorials and labs. If absence goes over 25% in a course, whether excused or not, the student cannot sit the exam, must drop the course and retake it when it is next available."
+  },
+  {
+    "category": "attendance",
+    "text": "Students receive an absence warning after 10% absence and another after 20% absence. If absence exceeds 25%, the student is told they are no longer registered in the course and must retake it."
+  },
+  {
+    "category": "attendance",
+    "text": "The officially accepted absence excuses are a medical excuse from the university clinic, the death of a father, mother, brother or sister, and national, regional or international events and competitions representing the university."
+  },
+  {
+    "category": "attendance",
+    "text": "Absence excuses are submitted to Student Affairs for approval. For illness or accidents, the absence form and supporting documents must be submitted within one week, and medical excuses must be approved by the university doctor."
+  },
+  {
+    "category": "attendance",
+    "text": "A student who retakes a course because of excused absence does not pay for it, while a student with unexcused absence pays for the repeated course. With a mix of both, whichever type of absence is larger decides whether the student pays."
+  },
+  {
+    "category": "attendance",
+    "text": "No makeup is given for quizzes or assignments missed with an excused absence. The lecturer counts the best 2 of 3 or best 3 of 4 quizzes, but a student who misses one loses the chance to drop their worst quiz and is graded on the remaining ones."
+  },
+  {
+    "category": "attendance",
+    "text": "If a student exceeds the allowed absence in practical labs but not in tutorials or lectures, they can sit only the theory final exam and get an IP grade. They then only need to redo the practical part when it is available."
+  },
+  {
+    "category": "exams",
+    "text": "When all components exist, course work counts 10-30% of the course grade, quizzes count up to 20%, the midterm counts 20-30%, and the final exam counts 40-50%."
+  },
+  {
+    "category": "exams",
+    "text": "There are 3 to 4 quizzes per semester, each lasting 10 to 20 minutes, and the best 2 of 3 or 3 of 4 are counted in the grade. There is one midterm exam that covers about half of the course material."
+  },
+  {
+    "category": "exams",
+    "text": "Final exams take place during the last two weeks of each semester. A student who scores less than 30% of the final exam grade gets an F in the course, whatever their course work grade."
+  },
+  {
+    "category": "exams",
+    "text": "Written exams usually last 90 to 180 minutes, oral exams last 30 minutes, and practical exams last 30 to 180 minutes."
+  },
+  {
+    "category": "exams",
+    "text": "In courses with practical and theoretical parts, students need at least 50% in the practical part to pass it."
+  },
+  {
+    "category": "exams",
+    "text": "Missing an exam, or withdrawing after it starts, without a valid reason counts as a fail. Valid reasons must be presented immediately and in writing to the board of examiners, and illness requires a medical certificate from the university clinic."
+  },
+  {
+    "category": "exams",
+    "text": "If the board of examiners accepts the reason for missing an exam, the student gets an FX grade and a new date is set in the makeup exam period. If the reason is not accepted, the exam counts as a fail."
+  },
+  {
+    "category": "exams",
+    "text": "Cheating or using forbidden aids in an exam makes that exam result a fail, and a student who disturbs an exam can be excluded from further exams."
+  },
+  {
+    "category": "exams",
+    "text": "The Examination Office announces exam results and informs students of the board of examiners' decisions. A student who fails an exam receives a written document from the Examination Office about the result and the scope and deadline for repeating it."
+  },
+  {
+    "category": "makeup_exams",
+    "text": "A student who attends the final exam and gets an F can sit the makeup exam. The makeup grade replaces the final exam grade, the course work and midterm still count, and the maximum grade possible is A+."
+  },
+  {
+    "category": "makeup_exams",
+    "text": "A student who does not attend the final exam without an accepted excuse gets an FA grade. They can still sit the makeup exam, but must pay the makeup exam fee, and the makeup grade replaces the final exam grade."
+  },
+  {
+    "category": "makeup_exams",
+    "text": "A student who misses the final exam for a valid reason, such as an approved medical excuse, an official trip or an emergency, must submit official documents and gets an FX grade. The first makeup counts as their final exam with course work, quizzes and midterm included, and they still have two more makeups after it."
+  },
+  {
+    "category": "makeup_exams",
+    "text": "Students with a course grade from D to B+ can sit a makeup exam to improve their grade. Only one attempt is allowed per course, it must be within one academic year of the original grade, and the makeup fee must be paid."
+  },
+  {
+    "category": "makeup_exams",
+    "text": "In an improvement makeup, only the midterm and final grades are replaced, and the course work is kept. If the new grade is lower than the original, the student can revert to the original grade, but only up to three times during the whole study period. From the fourth time on, the lower grade counts."
+  },
+  {
+    "category": "makeup_exams",
+    "text": "All makeup exams are comprehensive and include all the material covered during the semester."
+  },
+  {
+    "category": "makeup_exams",
+    "text": "A failed exam can be repeated twice, and a failed course can be repeated at most two additional times during the study period."
+  },
+  {
+    "category": "makeup_exams",
+    "text": "Students who still fail 1 or 2 subjects after the first makeup join the next semester's students and sit the makeup for those courses in the next makeup session. Students who fail 3 or more subjects must repeat them and continue with a restricted number of courses after academic advising."
+  },
+  {
+    "category": "makeup_exams",
+    "text": "A student who passes the practical part but fails the theory part sits only the theory makeup and gets ITh, and a student who fails only the practical part sits only the practical makeup and gets IP. The grades of the passed part are kept, and the course grade is announced within one year."
+  },
+  {
+    "category": "makeup_exams",
+    "text": "The rules and deadlines for registering for regular and makeup exams are provided by the Student Affairs office."
+  },
+  {
+    "category": "progression",
+    "text": "Students move on to the next year if they have completed all the courses of the previous years except two."
+  },
+  {
+    "category": "progression",
+    "text": "A prerequisite course must be passed before registering for the course that requires it, unless the instructor grants an exemption. Co-requisite courses must be taken at the same time."
+  },
+  {
+    "category": "progression",
+    "text": "Based on academic advising, a student who failed a prerequisite course may still attend the advanced course if they scored a passing course work grade of at least D."
+  },
+  {
+    "category": "academic_standing",
+    "text": "A student is placed on academic probation when their cumulative GPA is worse than 3.7 (D+), meaning a GPA number higher than 3.7. The probation status is placed on the student's record, and the student can register only after consulting and getting approval from a university adviser."
+  },
+  {
+    "category": "academic_standing",
+    "text": "A student on probation gets two subsequent semesters to reach a cumulative GPA of 3.7 or better. If they do not, they are advised to change the study program or are excluded from the university, and an excluded student cannot apply for readmission for one calendar year."
+  },
+  {
+    "category": "academic_standing",
+    "text": "Probation can affect a student's eligibility for scholarships or financial aid, taking part in extracurricular activities, and running for certain offices. Students on probation may be advised to reduce their semester course load, and a maximum of two probation instances is allowed."
+  },
+  {
+    "category": "internship",
+    "text": "An internship of at least 6 weeks, done during the summer break, is required to graduate (300 hours for Pharmacy). It can be at any public or private institution in Egypt or abroad, and the placement office and the student's personal advisor help find one."
+  },
+  {
+    "category": "bachelor_project",
+    "text": "The Bachelor project is done in the last semester of the study program under a supervisor. It ends with a report and a presentation, and it can be repeated only once with a new topic."
+  },
+  {
+    "category": "academic_support",
+    "text": "All students are entitled to academic advising and counseling from academic staff, to discuss study plans or problems with their academic program."
+  },
+  {
+    "category": "academic_support",
+    "text": "Cheating, plagiarism, falsification, impersonation, concealing evidence and fabricating results are violations of the academic integrity policy."
+  },
+  {
+    "category": "academic_support",
+    "text": "The university uses the European Credit Transfer System (ECTS), so credit points and marks can be recognized internationally."
+  },
+  {
+    "category": "admission",
+    "text": "Undergraduates are admitted mainly once a year in the Winter semester, and a Spring admission may be allowed if places are available. Applicants must apply before the deadline, which they can get from the admissions office, and must submit complete documents."
+  },
+  {
+    "category": "admission",
+    "text": "Applicants with foreign certificates such as IGCSE or the American Diploma must submit proof of eleven years of primary and secondary education."
+  },
+  {
+    "category": "admission",
+    "text": "Transfer students get a TR grade for transferred courses. TR counts towards the total hours needed to graduate, but the GPA is calculated only from the courses taken at the university."
+  },
+  {
+    "category": "first_year",
+    "text": "At university, students check CMS for course content and uploaded materials, read their GIU email, check announcements and track deadlines themselves, because there are fewer reminders than at school."
+  },
+  {
+    "category": "first_year",
+    "text": "Before class, review the relevant material on CMS. During class, participate and ask questions. After class, practise and revisit anything that is unclear."
+  },
+  {
+    "category": "first_year",
+    "text": "Lectures are for understanding concepts through explanations, examples and discussion. Tutorials are for applying concepts with guided exercises and feedback, and labs are for building practical skills by implementing, testing and troubleshooting."
+  },
+  {
+    "category": "first_year",
+    "text": "Lecture attendance is not compulsory, but it is crucial for learning. Tutorials and labs cover only part of the course material, so attending them does not replace attending lectures."
+  },
+  {
+    "category": "first_year",
+    "text": "A student who does not understand a topic should review the CMS material, attempt an exercise, and take specific questions to their TA. If code does not work, read the error, test small parts, and bring the code and attempted fixes for help."
+  },
+  {
+    "category": "first_year",
+    "text": "A student who did badly in their first quiz should review their mistakes and make an improvement plan before the next assessment. A student falling behind in several courses should seek help to prioritize their work and connect with course support."
+  },
+  {
+    "category": "first_year",
+    "text": "A student who missed a class should check CMS, catch up and find out what they missed. A student struggling to meet a deadline should contact the course team before the deadline and check the applicable procedure."
+  },
+  {
+    "category": "support",
+    "text": "Questions about course content, exercises, assessments and feedback go to the course TA or lecturer. Their contact details and office hours are posted on CMS."
+  },
+  {
+    "category": "support",
+    "text": "For Informatics students, the Academic Coordinator helps with academic organization, timetable concerns and guidance on procedures, and can be contacted at Lilian.salah@giu-uni.de."
+  },
+  {
+    "category": "support",
+    "text": "For Informatics students, the First-Year Academic Advisor helps with adjusting to university, study planning and difficulties across several courses, and can be contacted at nada.hamed@giu-uni.de."
+  },
+  {
+    "category": "support",
+    "text": "For Informatics students, Student Support helps with administrative questions, student services and guidance on relevant procedures, and can be contacted at nevine.galal@giu-uni.de."
+  },
+  {
+    "category": "support",
+    "text": "Students who are not sure whom to contact can ask for guidance and will be directed to the right person. They should speak up early, use their GIU email, attend office hours posted on CMS, and explain the problem, what they have tried and what help they need."
+  },
+  {
+    "category": "support",
+    "text": "Big Buddies are senior students introduced to first years to help them settle into university life. They can answer practical questions about university life, CMS and workload, and help students find whom to contact, but for course explanations, grades or official procedures students should contact their TA, lecturer or the relevant university office."
+  },
+  {
+    "category": "assessment",
+    "text": "Coursework includes in-class assignments, which are practical tasks done during labs, and quizzes, which are short assessments completed on paper. The midterm exam covers the material up to an announced cutoff, and the final exam covers the announced scope."
+  },
+  {
+    "category": "assessment",
+    "text": "The assessment weights, scope, dates and instructions of each course are posted on CMS."
+  },
+  {
+    "category": "assessment",
+    "text": "To pass a course, a student needs an overall course mark of more than 50% and a final exam mark of at least 30%. A strong coursework mark does not remove the 30% final exam requirement."
+  },
+  {
+    "category": "assessment",
+    "text": "A student with an overall mark above 50% but a final exam mark below 30% fails the course. A student with a final exam mark of at least 30% but an overall mark that is not above 50% also fails."
+  },
+  {
+    "category": "assessment",
+    "text": "A student who wonders whether they can still pass after a low midterm mark should review their marks, the assessment weights and the remaining assessments with the course team."
+  },
+  {
+    "category": "failing_courses",
+    "text": "A student who fails a course can take a makeup exam, and if they meet the passing requirements after the makeup they pass the course. If they still fail, they need to consider the retake and progression options."
+  },
+  {
+    "category": "failing_courses",
+    "text": "A student who still fails after the makeup can retake the course during the summer break by studying the material again and completing the required assessments."
+  },
+  {
+    "category": "failing_courses",
+    "text": "In the next academic year, students with 1 or 2 failed courses can take a second makeup exam at the end of the semester, and should check prerequisites when planning their courses."
+  },
+  {
+    "category": "failing_courses",
+    "text": "In the next academic year, students with 3 or more failed courses become advising students, must retake the failed courses, and must plan their course schedule with an academic advisor."
+  },
+  {
+    "category": "failing_courses",
+    "text": "A student who is unsure whether they can take the next course should check its prerequisites and seek academic guidance."
+  },
+  {
+    "category": "academic_standing",
+    "text": "A GPA of 3.7 or worse in any semester puts a student on academic probation."
+  },
+  {
+    "category": "academic_standing",
+    "text": "On academic probation, a student can register only for a limited number of credit hours, must prioritize which courses to take and which to delay, and delaying courses can affect progression, especially when they are prerequisites. To move out of probation, the student must earn better grades and improve their GPA."
+  },
+  {
+    "category": "academic_standing",
+    "text": "A student who is worried about their GPA should seek advice to understand their academic standing and plan their next steps."
+  },
+  {
+    "category": "ai_use",
+    "text": "Students can use AI as a study companion by asking for a simpler explanation, one hint at a time, more practice problems, an explanation of an error, or feedback on their reasoning. They should attempt the task themselves first and check the answer against course material."
+  },
+  {
+    "category": "ai_use",
+    "text": "Students should follow the course's rules on AI use and disclosure, and should not submit AI-generated work when it is not permitted. They should never upload student IDs, grades, passwords or private conversations to AI tools."
+  },
+  {
+    "category": "ai_use",
+    "text": "Students should avoid asking AI to complete every task for them, copying answers or code they cannot explain, and assuming a confident AI answer is correct."
+  },
+  {
+    "category": "study_habits",
+    "text": "To manage time well, plan the week with classes, deadlines, study time and breaks, study regularly instead of leaving everything until exams, and start early because programming tasks and debugging often take longer than expected. Break tasks into clear steps, protect your focus, and leave buffer time for illness or unexpected problems."
+  },
+  {
+    "category": "student_life",
+    "text": "Students can make connections with classmates and senior students, join clubs, activities, events and volunteering, and try projects, workshops, hackathons or competitions. They should also make time for sleep, movement, friends and rest."
+  },
+  {
+    "category": "first_year_habits",
+    "text": "The first year asks four things of students: understand the system of courses, assessments and progression; own your learning by attending, practising and managing deadlines; use your support network and ask for help early; and act on feedback from each assessment."
+  },
+  {
+    "category": "first_year_habits",
+    "text": "Students are expected to review lectures and practise tutorial and lab exercises on their own, write, test and debug their own code, and ask their TA or lecturer for help early with specific questions. They should also use assessment feedback to see what to improve."
+  },
+  {
+    "category": "learning_formats",
+    "text": "In a lecture, listen actively, take notes and ask questions. In a tutorial, attempt the problems and explain your reasoning. In a lab, do the work yourself and learn from your errors."
+  },
+  {
+    "category": "study_help",
+    "text": "If your code does not work, read the error, test small parts, and bring your code and the fixes you tried when asking for help."
+  },
+  {
+    "category": "support",
+    "text": "To ask for help effectively: speak up early, use your GIU email to contact the relevant TA, lecturer or office, attend office hours whose times are posted on CMS, be specific about the problem and what you have tried, and follow through on replies."
+  },
+  {
+    "category": "big_buddy",
+    "text": "Big Buddies are not the source for course explanations, grades or official procedures. For those, contact your TA, lecturer or the relevant university office."
+  },
+  {
+    "category": "giu_guc",
+    "text": "GIU and GUC (the German University in Cairo) are sister universities."
+  },
+  {
+    "category": "giu_guc",
+    "text": "A GIU student can enter GIU with their GIU magnetic ID, and a GUC student can enter GUC with their GUC magnetic ID. The magnetic ID of one university does not open the gates of the other."
+  },
+  {
+    "category": "giu_guc",
+    "text": "A student who wants to enter the sister university can show their student ID to the security guard, who can let them in."
+  },
+  {
+    "category": "routing",
+    "text": "For legal documents, go to the Student Affairs office in room S338, on the 3rd floor of the S building, or email studentaffairs@giu-uni.de. Legal documents include the certificate of enrollment, military documents for male students, travel documents for a semester abroad, and any other document an Egyptian university student may need."
+  },
+  {
+    "category": "routing",
+    "text": "The Admissions Office in room M122, on the 1st floor of the M building, handles almost everything: applying to the university, general enquiries, and attendance issues."
+  },
+  {
+    "category": "routing",
+    "text": "For scholarships, financial aid and tuition payments, go to the Student Financial Affairs office, in rooms S302 and S337 on the 3rd floor of the S building or room M114 on the 1st floor of the M building."
+  },
+  {
+    "category": "finances",
+    "text": "Tuition can be paid online through the portal or on campus. If a payment is late, you can either request a payment link by email from the Financial Affairs office or pay at the office itself, and late fees may apply."
+  },
+  {
+    "category": "routing",
+    "text": "For a semester abroad, go to the Travel Office in room S440, on the 4th floor of the S building. For internships, go to the Career Center, which is in the same room, S440."
+  },
+  {
+    "category": "routing",
+    "text": "For changing your password, or for headphones for the German final exams because they include listening sections, go to Technical Support in room M325, on the 3rd floor of the M building."
+  },
+  {
+    "category": "it_support",
+    "text": "University passwords expire and must be renewed every 3 months for security. You can change your password on a university computer or through Technical Support in room M325."
+  },
+  {
+    "category": "calendar",
+    "text": "This is the academic calendar for first-year students for Winter 2026, in the 2026/2027 academic year. Some changes may occur to the calendar, and some exams may take place before or after the announced exam period, or in the evening during normal teaching days."
+  },
+  {
+    "category": "calendar",
+    "text": "The Winter 2026 semester starts on Saturday, October 3, and classes begin for new students in their first-semester courses."
+  },
+  {
+    "category": "calendar",
+    "text": "The deadline for submitting an application to switch groups for new students is Wednesday, October 7."
+  },
+  {
+    "category": "calendar",
+    "text": "Tutorials start on Saturday, October 10. German language tutorials and English and Scientific Methods tutorials (AE and AS) also start on October 10."
+  },
+  {
+    "category": "calendar",
+    "text": "The deadline for dropping courses for new students is Thursday, October 29."
+  },
+  {
+    "category": "calendar",
+    "text": "The deadline to pay the Winter 2026 tuition without late charges, the second installment for first-year students, is Wednesday, November 4. The deadline to pay the Spring 2027 tuition without late charges, the first installment for first-year students, is Monday, January 12."
+  },
+  {
+    "category": "calendar",
+    "text": "For first-year students, midterm preparation and revision week is from Saturday, November 14 to Thursday, November 19. The English and Scientific Method midterm exams (AE and AS) are in the same week, from November 14 to 19."
+  },
+  {
+    "category": "calendar",
+    "text": "The faculty midterm exams for new students are from Saturday, November 21 to Thursday, November 26."
+  },
+  {
+    "category": "calendar",
+    "text": "The English and Scientific Method final exams (AE and AS) for new students are from Saturday, December 26 to Tuesday, January 5."
+  },
+  {
+    "category": "calendar",
+    "text": "The last day of faculty lectures, tutorials and submission of assignments for first-year students is Wednesday, January 6. Exam preparation and revision week is from Saturday, January 9 to Thursday, January 14."
+  },
+  {
+    "category": "calendar",
+    "text": "The German language final exams are from Saturday, January 9 to Thursday, January 14."
+  },
+  {
+    "category": "calendar",
+    "text": "The Winter semester final exams, together with the makeup exams for first-semester courses, are from Saturday, January 16 to Wednesday, January 27."
+  },
+  {
+    "category": "calendar",
+    "text": "The mid-year recess is from Thursday, January 28 to Friday, February 12."
+  },
+  {
+    "category": "calendar",
+    "text": "Spring 2027 classes begin for first-year students on Saturday, February 13. The makeup exams for the Winter semester courses, for first-semester courses, are from Saturday, February 13 to Thursday, February 18."
+  },
+  {
+    "category": "calendar",
+    "text": "The university holidays in this calendar are Armed Forces Day on Thursday, October 8, Western Christmas on Friday, December 25, New Year's Day on Friday, January 1, Eastern Christmas on Thursday, January 7, and the National Holiday on Thursday, January 28. The exact dates of Armed Forces Day and the National Holiday are still to be confirmed. Holidays do not necessarily apply to staff."
+  }
+]
