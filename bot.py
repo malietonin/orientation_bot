@@ -15,12 +15,12 @@ from sentence_transformers import SentenceTransformer  # Convert text into seman
 from listen_test import listen_once  # Record and transcribe one spoken question when requested.
 
 CHUNKS_PATH = Path(__file__).parent / "master_chunks.json"  # Find the knowledge-base data next to this file.
-LLM_PROVIDER = os.environ.get("LLM_PROVIDER", "ollama-cloud").lower()
+LLM_PROVIDER = os.environ.get("LLM_PROVIDER", "ollama-local").lower()
 DEFAULT_MODELS = {
     "gemini": "gemini-3.8-flash",
     "groq": "llama-3.3-70b-versatile",
     "ollama-cloud": "gpt-oss:120b",
-    "ollama-local": "qwen3:4b",
+    "ollama-local": "qwen3:0.6b",
 }
 PROVIDER_MODEL_ENV = {
     "gemini": "GEMINI_MODEL",

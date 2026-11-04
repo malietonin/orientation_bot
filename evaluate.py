@@ -1,11 +1,11 @@
+import argparse
 import csv
 import json
+import os
 import re
 import sys
-import time
+import urllib.error
 from pathlib import Path
-
-import bot as bot  # reuses your bot's settings and answer() function
 
 HERE = Path(__file__).parent
 QUESTIONS_PATH = HERE / "test_questions.json"
@@ -62,13 +62,31 @@ def auto_check(item: dict, answer: str) -> str:
 
 
 def main():
+    parser = argparse.ArgumentParser(description="Evaluate the orientation bot against the test questions.")
+    parser.add_argument("--provider", choices=["gemini", "groq", "ollama-cloud", "ollama-local"])
+    parser.add_argument("--model", help="Model tag or provider model ID")
+    parser.add_argument("--quick", action="store_true", help="Evaluate every fifth question")
+    parser.add_argument("--limit", type=int, help="Evaluate only the first N questions")
+    args = parser.parse_args()
+
+    if args.provider:
+        os.environ["LLM_PROVIDER"] = args.provider
+    if args.model:
+        os.environ["LLM_MODEL"] = args.model
+
+    import bot as bot  # Load provider settings after applying command-line overrides.
+
     if bot.LLM_PROVIDER != "ollama-local" and not bot.API_KEY:
         key_name = {"gemini": "GEMINI_API_KEY", "groq": "GROQ_API_KEY"}.get(bot.LLM_PROVIDER, "OLLAMA_API_KEY")
         sys.exit(f"{key_name} is not set in this Terminal window.")
 
     questions = json.loads(QUESTIONS_PATH.read_text(encoding="utf-8"))
-    if "--quick" in sys.argv:
+    if args.quick:
         questions = questions[::5]
+    if args.limit is not None:
+        if args.limit < 1:
+            sys.exit("--limit must be at least 1.")
+        questions = questions[:args.limit]
     print(f"Running {len(questions)} questions.")
 
     chunks = json.loads(bot.CHUNKS_PATH.read_text(encoding="utf-8"))
@@ -88,15 +106,18 @@ def main():
             for earlier in item.get("setup", []):
                 r = bot.answer(earlier, history, chunks, embedder, chunk_vectors, bot.API_KEY)
                 history += [{"role": "user", "content": earlier}, {"role": "assistant", "content": r["answer"]}]
-                time.sleep(0.5)
             shown_question = " | ".join(item.get("setup", []) + [item["question"]])
             result = bot.answer(item["question"], history, chunks, embedder, chunk_vectors, bot.API_KEY)
             answer_text = result["answer"]
             top_chunk = result["sources"][0]["text"][:80] if result["sources"] else "(none above cutoff)"
         except TypeError as e:
-            sys.exit(f"bot.answer() has a different signature than expected ({e}). Paste your ollama_bot.py here.")
+            sys.exit(f"bot.answer() returned an unexpected result: {e}")
+        except urllib.error.HTTPError as e:
+            details = e.read().decode("utf-8", errors="replace")
+            answer_text = f"ERROR: HTTP {e.code}: {details}"
+            top_chunk = ""
         except Exception as e:  # keep going so one failure does not lose the whole run
-            answer_text = f"ERROR: {e}"
+            answer_text = f"ERROR: {type(e).__name__}: {e}"
             top_chunk = ""
 
         label = auto_check(item, answer_text) if not answer_text.startswith("ERROR") else "ERROR"
@@ -106,7 +127,8 @@ def main():
             "auto_check": label, "grade": "", "notes": "",
         })
         print(f"[{n}/{len(questions)}] {item['type']:<11} {label:<40} {item['question']}")
-        time.sleep(0.5)
+        if label == "ERROR":
+            print(f"    {answer_text}")
 
     model_tag = re.sub(r"[^\w.-]+", "_", bot.LLM_MODEL)  # "gpt-oss:120b" -> "gpt-oss_120b"; safe for file names
     out = HERE / f"results_{model_tag}.csv"
