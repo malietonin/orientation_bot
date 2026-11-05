@@ -8,12 +8,14 @@ import urllib.request  # Send HTTP requests using Python's standard library.
 from pathlib import Path  # Resolve the knowledge file relative to this script.
 import re
 import subprocess  # Run the Mac's built-in text-to-speech command.
-
+import time  # Pause briefly to avoid overwhelming the cloud API with rapid requests.
 import numpy as np  # Rank vectors by their similarity scores.
 import certifi  # Provide a current CA bundle for verifying HTTPS certificates.
 from sentence_transformers import SentenceTransformer  # Convert text into semantic vectors.
 from listen_test import listen_once  # Record and transcribe one spoken question when requested.
 
+SPEAKER = os.environ.get("SPEAKER", "mac").lower()  # "mac" (default) or "yanshee"
+YANSHEE_IP = os.environ.get("YANSHEE_IP")           # robot's address, set per Wi-Fi network
 CHUNKS_PATH = Path(__file__).parent / "master_chunks.json"  # Find the knowledge-base data next to this file.
 LLM_PROVIDER = os.environ.get("LLM_PROVIDER", "ollama-local").lower()
 DEFAULT_MODELS = {
@@ -159,15 +161,68 @@ def answer(question, history, chunks, embedder, chunk_vectors, api_key):
         "sources": [chunk for _, chunk in hits],  # Return the evidence chunks used to answer.
     }
 
-def speak(text):
+def clean_for_speech(text):
+    """Tidy the answer so any voice pronounces it well."""
+    text = text.replace("EGP", "Egyptian pounds")
+    text = text.replace("\u2011", "-")
+    text = re.sub(r"\bGUC\b", "G. U. C.", text, flags=re.IGNORECASE)
+    text = re.sub(r"[*_#`]", "", text)
+    return text
+
+
+def speak_on_mac(text):
     """Read the answer aloud using the Mac's built-in voice."""
-    text = text.replace("EGP", "Egyptian pounds")      # otherwise it spells out E-G-P
-    text = text.replace("\u2011", "-")                  # fancy hyphens the model likes to use
-    text = re.sub(r"\bGUC\b", "G. U. C.", text, flags=re.IGNORECASE)  # Make macOS pronounce the acronym as separate letter names.
-    text = re.sub(r"[*_#`]", "", text)                  # leftover markdown symbols
-    voice = os.environ.get("SPEECH_VOICE")              # optional: choose a voice
+    voice = os.environ.get("SPEECH_VOICE")
     command = ["say"] + (["-v", voice] if voice else []) + [text]
-    subprocess.run(command, check=False)                # waits until it finishes speaking
+    subprocess.run(command, check=False)
+
+def robot_request(method, path, body=None, timeout=5):
+    """Send one request to the robot's REST service and return its JSON reply."""
+    data = json.dumps(body).encode("utf-8") if body is not None else None
+    request = urllib.request.Request(f"http://{YANSHEE_IP}:9090/v1{path}", data=data,
+                                     method=method, headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(request, timeout=timeout) as response:
+        return json.loads(response.read().decode("utf-8"))
+
+
+def gesture(text):
+    """Wave the right arm when the answer is a greeting or farewell."""
+    if not YANSHEE_IP or not re.search(r"\b(hello|hi|hey|bye|goodbye)\b", text.lower()):
+        return
+    try:
+        result = robot_request("PUT", "/motions", {
+            "operation": "start",
+            "motion": {"name": "wave", "repeat": 1, "speed": "normal", "direction": "right"},
+            "timestamp": 0, "version": "v1"})
+        if result.get("code") != 0:
+            print(f"Gesture skipped: {result.get('msg')}")
+    except Exception as error:
+        print(f"Gesture skipped ({error})")  # never block the spoken answer
+
+
+
+def speak_on_yanshee(text):
+    """Send the text to the robot's voice service and wait for it to finish."""
+    if not YANSHEE_IP:
+        raise RuntimeError("YANSHEE_IP is not set")
+    tts = json.dumps({"text": text, "speed": 50, "volume": 5, "pitch": 50, "languageType": "EnUs"})
+    result = robot_request("PUT", "/voice/tts", {"tts": tts})  # the guide says "tts" holds a nested JSON string
+    if result.get("code") != 0:
+        raise RuntimeError(f"robot refused the request: {result}")
+    time.sleep(max(1.5, len(text.split()) * 0.5))  # the call returns before the robot finishes talking
+
+
+def speak(text):
+    """Speak through the selected output, falling back to the Mac if the robot fails."""
+    text = clean_for_speech(text)
+    if SPEAKER == "yanshee":
+        try:
+            gesture(text)
+            speak_on_yanshee(text)
+            return
+        except Exception as error:
+            print(f"Robot unavailable ({error}). Using the Mac voice instead.")
+    speak_on_mac(text)
 
 
 def main():
