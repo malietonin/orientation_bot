@@ -50,11 +50,10 @@ try:
 except Exception as error:
     report("Speaker volume readable", False, f"({error})")
 
-# 3. Speech. The payload is nested JSON: the "tts" value is itself a JSON string.
+# 3. Speech. The API expects the utterance as a plain string in "tts".
 try:
     text = "Hello, I am Evie, the orientation assistant for G I U."
-    tts = json.dumps({"text": text, "speed": 50, "volume": 5, "pitch": 50, "languageType": "EnUs"})
-    reply = call("PUT", "/voice/tts", {"tts": tts})
+    reply = call("PUT", "/voice/tts", {"tts": text})
     report("Speech request accepted", reply.get("code") == 0, f"(reply: {reply.get('msg')})")
     time.sleep(max(1.5, len(text.split()) * 0.5))
     heard = input("Did the robot say the sentence out loud? (y/n): ").strip().lower() == "y"

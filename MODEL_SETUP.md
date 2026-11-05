@@ -8,7 +8,35 @@ Open Terminal in this folder and activate the existing environment first:
 source venv/bin/activate
 ```
 
-Run the bot with `python ollama_bot.py`, or evaluate the test set with `python evaluate.py`. For a quick evaluation subset, use `python evaluate.py --quick`. Each evaluation writes a separate `results_<model>.csv` file.
+Run the bot with `python bot.py`, or evaluate the test set with `python evaluate.py`. For a quick evaluation subset, use `python evaluate.py --quick`. Each evaluation writes a separate `results_<model>.csv` file.
+
+## Offline Setup
+
+The bot defaults to local Ollama (`qwen3:0.6b`) and uses local models for embeddings and speech recognition. Download each model once while internet is available; runtime model loading is restricted to local files.
+
+Install and start Ollama, then download the chat model:
+
+```zsh
+ollama pull qwen3:0.6b
+```
+
+Download the embedding and speech models into their local caches:
+
+```zsh
+python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('all-MiniLM-L6-v2')"
+python -c "from faster_whisper import WhisperModel; WhisperModel('base', device='cpu', compute_type='int8')"
+```
+
+Then start the local bot. For Yanshee speech and gestures, the computer and robot must be on the same local Wi-Fi network; internet access is not needed for that connection.
+
+```zsh
+export LLM_PROVIDER=ollama-local
+export SPEAKER=yanshee
+export YANSHEE_IP='192.168.0.26'
+python bot.py
+```
+
+Use `SPEAKER=mac` to use the Mac's built-in voice instead. Typed questions and voice questions both work offline after the models above have been downloaded.
 
 ## 1. Gemini Flash (Google AI Studio)
 
@@ -21,7 +49,7 @@ unset LLM_MODEL
 python evaluate.py
 ```
 
-To chat instead of evaluating, replace the last command with `python ollama_bot.py`. To choose another available Gemini Flash model, set `GEMINI_MODEL` before running.
+To chat instead of evaluating, replace the last command with `python bot.py`. To choose another available Gemini Flash model, set `GEMINI_MODEL` before running.
 
 ## 2. Llama 70B-class on Groq
 
@@ -34,7 +62,7 @@ unset LLM_MODEL
 python evaluate.py
 ```
 
-Use `python ollama_bot.py` for interactive chat. Set `GROQ_MODEL` if your Groq console lists a different supported 70B-class model.
+Use `python bot.py` for interactive chat. Set `GROQ_MODEL` if your Groq console lists a different supported 70B-class model.
 
 ## 3. `gpt-oss:20b` on Ollama Cloud
 
@@ -48,11 +76,11 @@ unset LLM_MODEL
 python evaluate.py
 ```
 
-Use `python ollama_bot.py` for interactive chat. The existing cloud baseline remains available with `export OLLAMA_MODEL='gpt-oss:120b'`.
+Use `python bot.py` for interactive chat. The existing cloud baseline remains available with `export OLLAMA_MODEL='gpt-oss:120b'`.
 
-## 4. Small local model through Ollama
+## 4. Other local models through Ollama
 
-Install and start Ollama on your machine, then download a model that fits your hardware. Qwen3 4B is the default example here:
+Install and start Ollama on your machine, then download another model that fits your hardware. For example:
 
 ```zsh
 ollama pull qwen3:4b
@@ -67,7 +95,7 @@ unset LLM_MODEL
 python evaluate.py
 ```
 
-Use `python ollama_bot.py` for interactive chat. You can try another locally installed model, such as a Llama model, by setting `OLLAMA_MODEL` to its exact Ollama tag. The local Ollama service must be running; its default address is `http://localhost:11434`.
+Use `python bot.py` for interactive chat. You can try another locally installed model, such as a Llama model, by setting `OLLAMA_MODEL` to its exact Ollama tag. The local Ollama service must be running; its default address is `http://localhost:11434`.
 
 ## Compare Results
 

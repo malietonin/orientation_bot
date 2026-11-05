@@ -34,8 +34,8 @@ def transcribe(audio):
     """Turn recorded audio into text."""
     global model
     if model is None:
-        print(f"Loading speech model '{MODEL_SIZE}' (the first run downloads it)...")
-        model = WhisperModel(MODEL_SIZE, device="cpu", compute_type="int8")
+        print(f"Loading cached speech model '{MODEL_SIZE}'...")
+        model = WhisperModel(MODEL_SIZE, device="cpu", compute_type="int8", local_files_only=True)
     segments, _info = model.transcribe(audio, language=LANGUAGE, beam_size=1)
     return " ".join(segment.text.strip() for segment in segments).strip()
 

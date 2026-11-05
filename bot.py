@@ -205,8 +205,7 @@ def speak_on_yanshee(text):
     """Send the text to the robot's voice service and wait for it to finish."""
     if not YANSHEE_IP:
         raise RuntimeError("YANSHEE_IP is not set")
-    tts = json.dumps({"text": text, "speed": 50, "volume": 5, "pitch": 50, "languageType": "EnUs"})
-    result = robot_request("PUT", "/voice/tts", {"tts": tts})  # the guide says "tts" holds a nested JSON string
+    result = robot_request("PUT", "/voice/tts", {"tts": text})
     if result.get("code") != 0:
         raise RuntimeError(f"robot refused the request: {result}")
     time.sleep(max(1.5, len(text.split()) * 0.5))  # the call returns before the robot finishes talking
@@ -236,7 +235,7 @@ def main():
     chunks = json.loads(CHUNKS_PATH.read_text(encoding="utf-8"))  # Load the chunk records from disk.
     print(f"Loaded {len(chunks)} chunks. Provider: {LLM_PROVIDER}; model: {LLM_MODEL}.")
     print(f"Loading embedding model {EMBED_MODEL}...")  # Let the user know the local model is starting.
-    embedder = SentenceTransformer(EMBED_MODEL)  # Initialize the model used for query and chunk embeddings.
+    embedder = SentenceTransformer(EMBED_MODEL, local_files_only=True)  # Keep embedding-model loading offline.
     chunk_vectors = embedder.encode(
         [f"{chunk['category']}: {chunk['text']}" for chunk in chunks],  # Include category labels in each embedded text.
         normalize_embeddings=True,  # Normalize vectors so dot products represent cosine similarity.
