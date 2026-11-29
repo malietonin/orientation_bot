@@ -10,6 +10,29 @@ source venv/bin/activate
 
 Run the bot with `python bot.py`, or evaluate the test set with `python evaluate.py`. For a quick evaluation subset, use `python evaluate.py --quick`. Each evaluation writes a separate `results_<model>.csv` file.
 
+## Web Chat
+
+Start the browser-based chat using the same provider and model settings:
+
+```zsh
+python web_app.py
+```
+
+Open <http://127.0.0.1:8000>. The server loads the local embedding model at startup and listens only on this computer. Stop it with `Ctrl+C`. Set the provider and API key in the Terminal first when using a cloud model.
+
+## Kimi (Moonshot AI)
+
+To use Kimi's OpenAI-compatible API, create an API key in the Moonshot AI platform, then set it in the same Terminal session before running the bot, web chat, or evaluator:
+
+```zsh
+export LLM_PROVIDER=kimi
+export KIMI_API_KEY='your-kimi-api-key'
+unset LLM_MODEL
+python bot.py
+```
+
+The default model is `kimi-k2.5`. Set `KIMI_MODEL` to another model enabled for your account. The default API endpoint is `https://api.moonshot.ai/v1/chat/completions`; set `KIMI_BASE_URL` if your account uses another Moonshot endpoint. To evaluate instead of chatting, use `python evaluate.py`.
+
 ## Offline Setup
 
 The bot defaults to local Ollama (`qwen3:0.6b`) and uses local models for embeddings and speech recognition. Download each model once while internet is available; runtime model loading is restricted to local files.
@@ -20,14 +43,14 @@ Install and start Ollama, then download the chat model:
 ollama pull qwen3:0.6b
 ```
 
-Download the embedding and speech models into their local caches:
+Download the embedding model and, if using the Mac microphone, the speech model into their local caches:
 
 ```zsh
 python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('all-MiniLM-L6-v2')"
 python -c "from faster_whisper import WhisperModel; WhisperModel('base', device='cpu', compute_type='int8')"
 ```
 
-Then start the local bot. For Yanshee speech and gestures, the computer and robot must be on the same local Wi-Fi network; internet access is not needed for that connection.
+Then start the local bot. With `SPEAKER=yanshee`, the bot starts speech dictation on the robot's built-in microphone and sends the recognized text to the Mac for answering. The computer and robot must be on the same local Wi-Fi network. With `SPEAKER=mac` (the default), the Mac microphone and local Whisper model are used instead.
 
 ```zsh
 export LLM_PROVIDER=ollama-local
@@ -36,7 +59,7 @@ export YANSHEE_IP='192.168.0.26'
 python bot.py
 ```
 
-Use `SPEAKER=mac` to use the Mac's built-in voice instead. Typed questions and voice questions both work offline after the models above have been downloaded.
+Use `SPEAKER=mac` to use the Mac microphone and built-in voice instead. Local Ollama answering works offline after its model and the embedding model have been downloaded.
 
 ## 1. Gemini Flash (Google AI Studio)
 

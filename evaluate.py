@@ -63,7 +63,7 @@ def auto_check(item: dict, answer: str) -> str:
 
 def main():
     parser = argparse.ArgumentParser(description="Evaluate the orientation bot against the test questions.")
-    parser.add_argument("--provider", choices=["gemini", "groq", "ollama-cloud", "ollama-local"])
+    parser.add_argument("--provider", choices=["kimi", "gemini", "groq", "ollama-cloud", "ollama-local"])
     parser.add_argument("--model", help="Model tag or provider model ID")
     parser.add_argument("--quick", action="store_true", help="Evaluate every fifth question")
     parser.add_argument("--limit", type=int, help="Evaluate only the first N questions")
@@ -77,7 +77,11 @@ def main():
     import bot as bot  # Load provider settings after applying command-line overrides.
 
     if bot.LLM_PROVIDER != "ollama-local" and not bot.API_KEY:
-        key_name = {"gemini": "GEMINI_API_KEY", "groq": "GROQ_API_KEY"}.get(bot.LLM_PROVIDER, "OLLAMA_API_KEY")
+        key_name = {
+            "kimi": "KIMI_API_KEY",
+            "gemini": "GEMINI_API_KEY",
+            "groq": "GROQ_API_KEY",
+        }.get(bot.LLM_PROVIDER, "OLLAMA_API_KEY")
         sys.exit(f"{key_name} is not set in this Terminal window.")
 
     questions = json.loads(QUESTIONS_PATH.read_text(encoding="utf-8"))

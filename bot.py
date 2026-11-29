@@ -12,19 +12,20 @@ import time  # Pause briefly to avoid overwhelming the cloud API with rapid requ
 import numpy as np  # Rank vectors by their similarity scores.
 import certifi  # Provide a current CA bundle for verifying HTTPS certificates.
 from sentence_transformers import SentenceTransformer  # Convert text into semantic vectors.
-from listen_test import listen_once  # Record and transcribe one spoken question when requested.
 
-SPEAKER = os.environ.get("SPEAKER", "mac").lower()  # "mac" (default) or "yanshee"
+SPEAKER = os.environ.get("SPEAKER", "mac").lower()  # "mac" (default) or "yanshee" for robot input and output.
 YANSHEE_IP = os.environ.get("YANSHEE_IP")           # robot's address, set per Wi-Fi network
 CHUNKS_PATH = Path(__file__).parent / "master_chunks.json"  # Find the knowledge-base data next to this file.
 LLM_PROVIDER = os.environ.get("LLM_PROVIDER", "ollama-local").lower()
 DEFAULT_MODELS = {
+    "kimi": "kimi-k2.5",
     "gemini": "gemini-3.8-flash",
     "groq": "llama-3.3-70b-versatile",
     "ollama-cloud": "gpt-oss:120b",
     "ollama-local": "qwen3:0.6b",
 }
 PROVIDER_MODEL_ENV = {
+    "kimi": "KIMI_MODEL",
     "gemini": "GEMINI_MODEL",
     "groq": "GROQ_MODEL",
     "ollama-cloud": "OLLAMA_MODEL",
@@ -36,6 +37,7 @@ LLM_MODEL = (
     or DEFAULT_MODELS.get(LLM_PROVIDER, "")
 )
 API_KEY = {
+    "kimi": os.environ.get("KIMI_API_KEY"),
     "gemini": os.environ.get("GEMINI_API_KEY"),
     "groq": os.environ.get("GROQ_API_KEY"),
     "ollama-cloud": os.environ.get("OLLAMA_API_KEY"),
@@ -110,8 +112,14 @@ def ask_llm(messages, api_key):
             "systemInstruction": {"parts": [{"text": system}]},
             "contents": contents,
         }
-    elif LLM_PROVIDER == "groq":
-        url = "https://api.groq.com/openai/v1/chat/completions"
+    elif LLM_PROVIDER in {"kimi", "groq"}:
+        if LLM_PROVIDER == "kimi":
+            url = os.environ.get(
+                "KIMI_BASE_URL",
+                "https://api.moonshot.ai/v1/chat/completions",
+            )
+        else:
+            url = "https://api.groq.com/openai/v1/chat/completions"
         headers["Authorization"] = f"Bearer {api_key}"
         payload = {"model": model, "messages": messages, "stream": False}
     elif LLM_PROVIDER in {"ollama-cloud", "ollama-local"}:
@@ -136,7 +144,7 @@ def ask_llm(messages, api_key):
 
     if LLM_PROVIDER == "gemini":
         return result["candidates"][0]["content"]["parts"][0]["text"].strip()
-    if LLM_PROVIDER == "groq":
+    if LLM_PROVIDER in {"kimi", "groq"}:
         return result["choices"][0]["message"]["content"].strip()
     return result["message"]["content"].strip()
 
@@ -185,6 +193,72 @@ def robot_request(method, path, body=None, timeout=5):
         return json.loads(response.read().decode("utf-8"))
 
 
+def _yanshee_transcript(result):
+    """Extract recognized words from a Yanshee voice-dictation response."""
+    data = result.get("data")
+    if isinstance(data, str):
+        data = data.strip("\x00").strip()
+        try:
+            data = json.loads(data)
+        except json.JSONDecodeError:
+            return data
+    if isinstance(data, str):
+        return data.strip()
+    if not isinstance(data, dict):
+        return ""
+
+    text = data.get("text", data)
+    if isinstance(text, str):
+        return text.strip()
+    if not isinstance(text, dict):
+        return ""
+
+    words = text.get("ws", [])
+    return "".join(
+        word.get("cw", [{}])[0].get("w", "")
+        for word in words
+        if isinstance(word, dict) and word.get("cw")
+    ).strip()
+
+
+def listen_on_yanshee(timeout=30):
+    """Start dictation on the robot microphone and wait for its transcript."""
+    if not YANSHEE_IP:
+        raise RuntimeError("Set YANSHEE_IP to use the robot microphone")
+
+    started = robot_request("PUT", "/voice/iat", {"timestamp": int(time.time())})
+    if started.get("code") != 0:
+        raise RuntimeError(f"robot refused to start voice recognition: {started}")
+
+    print("  Listening on the Yanshee microphone...")
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        result = robot_request("GET", "/voice/iat")
+        if result.get("code") != 0:
+            raise RuntimeError(f"could not read robot voice recognition result: {result}")
+        if result.get("status") == "idle":
+            text = _yanshee_transcript(result)
+            if text:
+                print(f"  Heard: {text}\n")
+                return text
+            print("  I didn't catch any words. Try again.\n")
+            return None
+        time.sleep(0.25)
+
+    try:
+        robot_request("DELETE", "/voice/iat")
+    except Exception:
+        pass
+    raise TimeoutError("Yanshee voice recognition timed out")
+
+
+def listen_on_mac():
+    """Record and transcribe one spoken question using the laptop microphone."""
+    from listen_test import listen_once
+
+    return listen_once()
+
+
 def gesture(text):
     """Wave the right arm when the answer is a greeting or farewell."""
     if not YANSHEE_IP or not re.search(r"\b(hello|hi|hey|bye|goodbye)\b", text.lower()):
@@ -216,8 +290,8 @@ def speak(text):
     text = clean_for_speech(text)
     if SPEAKER == "yanshee":
         try:
-            gesture(text)
             speak_on_yanshee(text)
+            gesture(text)
             return
         except Exception as error:
             print(f"Robot unavailable ({error}). Using the Mac voice instead.")
@@ -227,8 +301,14 @@ def speak(text):
 def main():
     """Load retrieval data and run the interactive question-answer loop."""
     if LLM_PROVIDER != "ollama-local" and not API_KEY:
-        key_name = {"gemini": "GEMINI_API_KEY", "groq": "GROQ_API_KEY"}.get(LLM_PROVIDER, "OLLAMA_API_KEY")
+        key_name = {
+            "kimi": "KIMI_API_KEY",
+            "gemini": "GEMINI_API_KEY",
+            "groq": "GROQ_API_KEY",
+        }.get(LLM_PROVIDER, "OLLAMA_API_KEY")
         sys.exit(f"Set {key_name} in this Terminal before starting the bot.")
+    if SPEAKER == "yanshee" and not YANSHEE_IP:
+        sys.exit("Set YANSHEE_IP to use the robot microphone and speaker.")
     if not CHUNKS_PATH.exists():
         sys.exit(f"Could not find {CHUNKS_PATH}.")  # Explain which required data file is missing.
 
@@ -240,21 +320,39 @@ def main():
         [f"{chunk['category']}: {chunk['text']}" for chunk in chunks],  # Include category labels in each embedded text.
         normalize_embeddings=True,  # Normalize vectors so dot products represent cosine similarity.
     )
-    print("Ready. Ask a question, or type 'quit' to exit.\n")  # Display the prompt instructions once setup completes.
+    print("Ready to listen.\n")  # Confirm setup is complete before voice interaction starts.
 
     history = []  # Keep prior user and assistant messages for conversational continuity.
+    voice_session_active = False
+    print("Say 'hello' to start speaking. Say 'bye' to end the session.\n")
     while True:
-        question = input("Student (type a question, or press Enter to speak): ").strip()  # Accept either typed text or a voice turn.
-        if question.lower() in {"quit", "exit"}:
-            break  # End the session when the user enters a quit command.
+        try:
+            question = listen_on_yanshee() if SPEAKER == "yanshee" else listen_on_mac()
+        except Exception as error:
+            print(f"Could not record or transcribe audio: {error}\n")
+            continue
         if not question:
-            try:
-                question = listen_once()  # Record and transcribe speech after the user chooses voice input.
-            except Exception as error:
-                print(f"Could not record or transcribe audio: {error}\n")  # Explain microphone or speech-recognition failures.
+            continue
+
+        if not voice_session_active:
+            wake_match = re.match(r"^\s*hello\b[\s,.:;!?-]*(.*)$", question, flags=re.IGNORECASE)
+            if not wake_match:
                 continue
-            if not question:
-                continue  # Ask again if recording was too short, silent, or contained no recognized words.
+            voice_session_active = True
+            question = wake_match.group(1).strip()
+
+        end_match = re.search(r"\s*\bbye\b[.!?,;:]*\s*$", question, flags=re.IGNORECASE)
+        end_session = end_match is not None
+        if end_match:
+            question = question[:end_match.start()].strip(" ,.!?;:")
+        if not question:
+            if end_session:
+                speak("Goodbye.")
+                break
+            greeting = "Hello, I am Evie, the GIU orientation assistant. How can I help you?"
+            print(f"Robot:   {greeting}\n")
+            speak(greeting)
+            continue
 
         try:
             result = answer(question, history, chunks, embedder, chunk_vectors, API_KEY)  # Retrieve evidence and generate an answer.
@@ -266,6 +364,8 @@ def main():
                     {"role": "assistant", "content": result["answer"]},  # Save the response for later conversational context.
                 ]
             )
+            if end_session:
+                break
         except urllib.error.HTTPError as error:
             details = error.read().decode("utf-8", errors="replace")  # Read the server's error body without failing on invalid text.
             print(f"{LLM_PROVIDER} returned HTTP {error.code}: {details}\n")

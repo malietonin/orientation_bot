@@ -1,12 +1,13 @@
 """
 Speech-to-text test (no bot, no API key needed).
 
-Press Enter, speak, press Enter again. The script prints what it heard.
+Run the script, press Enter to start listening, then speak and pause to stop.
     pip install faster-whisper sounddevice
     python listen_test.py
 """
 import numpy as np
 import sounddevice as sd
+import time
 from faster_whisper import WhisperModel
 
 SAMPLE_RATE = 16000   # Whisper expects 16 kHz audio
@@ -17,14 +18,34 @@ model = None
 
 
 def record():
-    """Record from the default microphone until the user presses Enter."""
+    """Record speech automatically, stopping after a pause."""
     frames = []
+    threshold = 0.01
+    silence_limit = int(SAMPLE_RATE * 1.2)
+    silence_frames = 0
+    started = False
+    start_deadline = time.monotonic() + 30
+    recording_deadline = None
 
-    def callback(indata, frame_count, time_info, status):
-        frames.append(indata.copy())   # called by the audio system with each small chunk
+    print("  Listening... speak a phrase, then pause. ")
+    with sd.InputStream(samplerate=SAMPLE_RATE, channels=1, dtype="float32") as stream:
+        while time.monotonic() < (recording_deadline or start_deadline):
+            audio, _overflowed = stream.read(1024)
+            volume = float(np.sqrt(np.mean(audio ** 2)))
+            if not started:
+                if volume < threshold:
+                    continue
+                started = True
+                recording_deadline = time.monotonic() + 15
+                print("  Recording...")
 
-    with sd.InputStream(samplerate=SAMPLE_RATE, channels=1, dtype="float32", callback=callback):
-        input("  Recording... speak now, then press Enter to stop. ")
+            frames.append(audio.copy())
+            if volume < threshold:
+                silence_frames += len(audio)
+                if silence_frames >= silence_limit:
+                    break
+            else:
+                silence_frames = 0
     if not frames:
         return None
     return np.concatenate(frames, axis=0).flatten()
@@ -61,7 +82,7 @@ def listen_once():
 def main():
     """Run the standalone speech-to-text test until the user quits."""
     while True:
-        command = input("Press Enter to start recording (or type 'quit'): ").strip().lower()
+        command = input("Press Enter to listen (or type 'quit'): ").strip().lower()
         if command in {"quit", "exit"}:
             break
         listen_once()

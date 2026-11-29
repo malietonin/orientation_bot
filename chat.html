@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f2">
+  <title>Evie | GIU Student Guide</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172a26;
+      --muted: #64736e;
+      --brand-black: #1d1d1d;
+      --brand-red: #dd0000;
+      --brand-red-dark: #b90000;
+      --brand-red-pale: #fff0ed;
+      --brand-gold: #ffce00;
+      --brand-gold-pale: #fff5cc;
+      --paper: #fbfcf8;
+      --line: #e2e8df;
+      --shadow: 0 16px 44px rgb(23 42 38 / 8%);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 85% 4%, rgb(226 239 223 / 70%), transparent 29rem),
+        radial-gradient(ellipse at 5% 95%, rgb(252 228 216 / 45%), transparent 25rem),
+        #f6f7f2;
+      font-family: "Avenir Next", Avenir, "Trebuchet MS", sans-serif;
+    }
+    button, textarea { font: inherit; }
+    button { color: inherit; }
+    .app-shell {
+      display: grid;
+      grid-template-columns: 248px minmax(0, 1fr);
+      width: min(1200px, 100%);
+      min-height: min(850px, 100vh);
+      margin: 0 auto;
+      padding: 22px;
+      gap: 18px;
+    }
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      min-height: calc(100vh - 44px);
+      padding: 24px 18px 18px;
+      border: 1px solid rgb(226 232 223 / 85%);
+      border-radius: 8px;
+      background: rgb(251 252 248 / 82%);
+    }
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .brand-mark {
+      display: grid;
+      width: 42px;
+      aspect-ratio: 1;
+      place-items: center;
+      border-radius: 13px 13px 13px 4px;
+      color: #fff;
+      border-bottom: 4px solid var(--brand-red);
+      background: var(--brand-black);
+      color: var(--brand-gold);
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+    .brand-name { font-size: 15px; font-weight: 750; }
+    .brand-caption { margin-top: 3px; color: var(--muted); font-size: 11px; }
+    .new-chat {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      margin-top: 34px;
+      padding: 11px 12px;
+      border: 1px solid #cbd9ce;
+      border-radius: 5px;
+      background: #fff;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 650;
+      transition: border-color 150ms ease, background 150ms ease;
+    }
+    .new-chat:hover { border-color: var(--brand-red); background: var(--brand-red-pale); }
+    .section-label {
+      margin: 32px 0 12px 4px;
+      color: #82908a;
+      font-size: 10px;
+      font-weight: 750;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .topic-list { display: grid; gap: 5px; }
+    .topic {
+      padding: 10px 11px;
+      border: 0;
+      border-radius: 4px;
+      background: transparent;
+      color: #52635d;
+      cursor: pointer;
+      text-align: left;
+      font-size: 12px;
+      transition: background 150ms ease, color 150ms ease;
+    }
+    .topic:hover { background: var(--brand-gold-pale); color: var(--brand-black); }
+    .sidebar-bottom { margin-top: auto; }
+    .help-note {
+      padding: 14px 13px;
+      border-left: 2px solid var(--brand-red);
+      background: var(--brand-gold-pale);
+      color: #59645d;
+      font-size: 11px;
+      line-height: 1.6;
+    }
+    .help-note strong { display: block; margin-bottom: 3px; color: var(--ink); font-size: 12px; }
+    .main-panel {
+      display: flex;
+      min-width: 0;
+      min-height: calc(100vh - 44px);
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid rgb(226 232 223 / 90%);
+      border-radius: 8px;
+      background: var(--paper);
+      box-shadow: var(--shadow);
+    }
+    .topbar {
+      display: flex;
+      min-height: 76px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 25px;
+      border-bottom: 1px solid var(--line);
+    }
+    .assistant-title { font-family: Georgia, "Times New Roman", serif; font-size: 20px; font-weight: 500; }
+    .assistant-subtitle { margin-top: 4px; color: var(--muted); font-size: 11px; }
+    .online-status { display: flex; align-items: center; gap: 7px; color: #4c685b; font-size: 11px; }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--brand-gold); box-shadow: 0 0 0 3px var(--brand-gold-pale); }
+    .message-list {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      gap: 22px;
+      overflow-y: auto;
+      padding: 30px clamp(18px, 6vw, 72px);
+      scroll-behavior: smooth;
+    }
+    .welcome { max-width: 600px; margin: auto auto 22px; text-align: center; animation: arrive 420ms ease both; }
+    .welcome-mark {
+      display: grid;
+      width: 54px;
+      aspect-ratio: 1;
+      margin: 0 auto 17px;
+      place-items: center;
+      border: 1px solid #f1d45c;
+      border-radius: 17px 17px 17px 5px;
+      background: var(--brand-gold-pale);
+      color: var(--brand-black);
+      font-size: 16px;
+      font-weight: 800;
+    }
+    .welcome h1 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 28px; font-weight: 500; }
+    .welcome p { margin: 10px 0 22px; color: var(--muted); font-size: 13px; line-height: 1.65; }
+    .suggestions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+    .suggestion {
+      padding: 9px 12px;
+      border: 1px solid #dce5da;
+      border-radius: 4px;
+      background: #fff;
+      cursor: pointer;
+      font-size: 11px;
+      transition: transform 150ms ease, border-color 150ms ease;
+    }
+    .suggestion:hover { transform: translateY(-2px); border-color: var(--brand-red); }
+    .message-row { display: flex; align-items: flex-start; gap: 10px; animation: arrive 220ms ease both; }
+    .message-row.user { justify-content: flex-end; }
+    .avatar {
+      display: grid;
+      width: 28px;
+      flex: 0 0 28px;
+      aspect-ratio: 1;
+      place-items: center;
+      border-radius: 9px 9px 9px 3px;
+      background: var(--brand-black);
+      color: var(--brand-gold);
+      font-size: 9px;
+      font-weight: 800;
+    }
+    .bubble {
+      max-width: min(78%, 520px);
+      padding: 12px 15px;
+      border: 1px solid #e3e9e1;
+      border-radius: 3px 12px 12px 12px;
+      background: #fff;
+      color: #273934;
+      font-size: 13px;
+      line-height: 1.65;
+      overflow-wrap: anywhere;
+      white-space: pre-wrap;
+    }
+    .user .bubble { border-color: var(--brand-red); border-radius: 12px 3px 12px 12px; background: var(--brand-red); color: #fff; }
+    .bubble.error { border-color: #f0c1b5; background: #fff7f4; color: #893b2d; }
+    .sources { margin-top: 10px; color: #61746a; font-size: 11px; }
+    .sources summary { width: fit-content; cursor: pointer; color: var(--brand-red-dark); font-weight: 650; }
+    .source-item { margin: 8px 0 0; padding: 8px 10px; border-left: 2px solid var(--brand-gold); background: #fffaf0; line-height: 1.5; }
+    .source-category { display: block; margin-bottom: 3px; color: var(--brand-black); font-weight: 700; }
+    .typing { display: flex; align-items: center; gap: 4px; min-height: 20px; }
+    .typing i { width: 5px; height: 5px; border-radius: 50%; background: #79a58a; animation: pulse 900ms ease-in-out infinite alternate; }
+    .typing i:nth-child(2) { animation-delay: 180ms; }
+    .typing i:nth-child(3) { animation-delay: 360ms; }
+    .retry { margin-top: 9px; padding: 5px 8px; border: 1px solid #e7aaa0; border-radius: 3px; background: #fff; color: var(--brand-red-dark); cursor: pointer; font-size: 11px; }
+    .composer-wrap { padding: 14px clamp(18px, 6vw, 72px) 20px; }
+    .composer {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      padding: 10px 10px 10px 14px;
+      border: 1px solid #d7e0d5;
+      border-radius: 6px;
+      background: #fff;
+      transition: border-color 160ms ease, box-shadow 160ms ease;
+    }
+    .composer:focus-within { border-color: var(--brand-red); box-shadow: 0 0 0 3px rgb(221 0 0 / 10%); }
+    textarea { width: 100%; max-height: 130px; min-height: 24px; resize: none; border: 0; outline: 0; background: transparent; color: var(--ink); font-size: 13px; line-height: 1.55; }
+    textarea::placeholder { color: #8a9690; }
+    .send-button {
+      display: grid;
+      width: 38px;
+      flex: 0 0 38px;
+      aspect-ratio: 1;
+      place-items: center;
+      border: 0;
+      border-radius: 4px;
+      background: var(--brand-red);
+      color: white;
+      cursor: pointer;
+      font-size: 18px;
+      transition: background 150ms ease, transform 150ms ease;
+    }
+    .send-button:hover:not(:disabled) { transform: translateY(-1px); background: var(--brand-red-dark); }
+    .send-button:disabled { cursor: wait; opacity: .58; }
+    .mic-button {
+      display: grid;
+      width: 38px;
+      flex: 0 0 38px;
+      aspect-ratio: 1;
+      place-items: center;
+      border: 1px solid #ded8bb;
+      border-radius: 4px;
+      background: var(--brand-gold-pale);
+      color: var(--brand-black);
+      cursor: pointer;
+      transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
+    }
+    .mic-button:hover:not(:disabled) { border-color: var(--brand-gold); background: #ffed99; }
+    .mic-button.listening { border-color: var(--brand-red); background: var(--brand-red-pale); color: var(--brand-red-dark); animation: mic-pulse 1s ease-in-out infinite alternate; }
+    .mic-button:disabled { cursor: not-allowed; opacity: .42; }
+    .composer-note { margin: 8px 2px 0; color: #89948e; font-size: 10px; text-align: center; }
+    button:focus-visible, summary:focus-visible { outline: 2px solid var(--brand-red); outline-offset: 3px; }
+    @keyframes arrive { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes pulse { from { opacity: .38; transform: translateY(0); } to { opacity: 1; transform: translateY(-3px); } }
+    @keyframes mic-pulse { from { box-shadow: 0 0 0 0 rgb(217 119 91 / 8%); } to { box-shadow: 0 0 0 4px rgb(217 119 91 / 18%); } }
+    @media (max-width: 700px) {
+      .app-shell { display: block; min-height: 100dvh; padding: 0; }
+      .sidebar { display: none; }
+      .main-panel { min-height: 100dvh; border: 0; border-radius: 0; }
+      .topbar { min-height: 68px; padding: 12px 18px; }
+      .message-list { padding: 24px 16px; }
+      .welcome { margin-bottom: 14px; }
+      .welcome h1 { font-size: 25px; }
+      .bubble { max-width: 88%; }
+      .composer-wrap { padding: 12px 13px max(14px, env(safe-area-inset-bottom)); }
+      .composer-note { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Chat options">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">E</div>
+        <div><div class="brand-name">Evie</div><div class="brand-caption">GIU student guide</div></div>
+      </div>
+      <button class="new-chat" id="new-chat" type="button"><span aria-hidden="true">+</span> New conversation</button>
+      <div class="section-label">Explore</div>
+      <div class="topic-list">
+        <button class="topic" type="button" data-question="Where can I find student support?">Student support</button>
+        <button class="topic" type="button" data-question="Tell me about GIU campus.">Campus information</button>
+        <button class="topic" type="button" data-question="What should I know as a new student?">New students</button>
+      </div>
+      <div class="sidebar-bottom">
+        <div class="help-note"><strong>Need more help?</strong>Evie can point you toward the right GIU support team.</div>
+      </div>
+    </aside>
+    <main class="main-panel">
+      <header class="topbar">
+        <div><div class="assistant-title">Your GIU guide</div><div class="assistant-subtitle">Orientation, campus, and student life</div></div>
+        <div class="online-status"><span class="status-dot" aria-hidden="true"></span><span id="status-label">Ready to chat</span></div>
+      </header>
+      <section class="message-list" id="messages" aria-live="polite" aria-label="Conversation">
+        <div class="welcome" id="welcome">
+          <div class="welcome-mark" aria-hidden="true">E</div>
+          <h1>Hi, I’m Evie.</h1>
+          <p>Your GIU orientation assistant. Ask me about getting started, campus, or student support.</p>
+          <div class="suggestions">
+            <button class="suggestion" type="button" data-question="Where can I find student support?">Finding student support</button>
+            <button class="suggestion" type="button" data-question="Tell me about GIU campus.">About the campus</button>
+            <button class="suggestion" type="button" data-question="What should I know as a new student?">I’m new to GIU</button>
+          </div>
+        </div>
+      </section>
+      <footer class="composer-wrap">
+        <form class="composer" id="chat-form">
+          <textarea id="question" rows="1" maxlength="1200" placeholder="Ask Evie a question..." aria-label="Your question" required></textarea>
+          <button class="mic-button" id="mic-button" type="button" aria-label="Use microphone to dictate a question" title="Use microphone to dictate a question">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="12" rx="3"></rect><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-4 0h8"></path></svg>
+          </button>
+          <button class="send-button" id="send-button" type="submit" aria-label="Send message" title="Send message">&#8593;</button>
+        </form>
+        <div class="composer-note">Answers are based on available GIU information.</div>
+      </footer>
+    </main>
+  </div>
+  <script>
+    const messages = document.querySelector("#messages");
+    const welcome = document.querySelector("#welcome");
+    const form = document.querySelector("#chat-form");
+    const input = document.querySelector("#question");
+    const sendButton = document.querySelector("#send-button");
+    const micButton = document.querySelector("#mic-button");
+    const statusLabel = document.querySelector("#status-label");
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const recognition = SpeechRecognition ? new SpeechRecognition() : null;
+    let isListening = false;
+    let recognitionError = false;
+    let draftBeforeListening = "";
+    let history = [];
+
+    if (recognition) {
+      recognition.continuous = false;
+      recognition.interimResults = true;
+      recognition.lang = navigator.language || "en-US";
+      recognition.onstart = () => {
+        isListening = true;
+        recognitionError = false;
+        draftBeforeListening = input.value.trim();
+        micButton.classList.add("listening");
+        micButton.setAttribute("aria-label", "Stop microphone");
+        micButton.title = "Stop listening";
+        statusLabel.textContent = "Listening...";
+      };
+      recognition.onresult = (event) => {
+        const finalParts = [];
+        const interimParts = [];
+        for (let index = 0; index < event.results.length; index += 1) {
+          const transcript = event.results[index][0].transcript.trim();
+          (event.results[index].isFinal ? finalParts : interimParts).push(transcript);
+        }
+        input.value = [draftBeforeListening, ...finalParts, ...interimParts].filter(Boolean).join(" ");
+        input.dispatchEvent(new Event("input"));
+      };
+      recognition.onerror = (event) => {
+        recognitionError = true;
+        const errors = {
+          "not-allowed": "Allow microphone access in your browser settings.",
+          "service-not-allowed": "Speech recognition is blocked by the browser.",
+          "no-speech": "No speech detected. Tap the mic and try again.",
+          "audio-capture": "No microphone was found on this device.",
+        };
+        statusLabel.textContent = errors[event.error] || "Microphone recognition failed.";
+      };
+      recognition.onend = () => {
+        isListening = false;
+        micButton.classList.remove("listening");
+        micButton.setAttribute("aria-label", "Use microphone to dictate a question");
+        micButton.title = "Use microphone to dictate a question";
+        if (!recognitionError) statusLabel.textContent = "Ready to chat";
+      };
+    } else {
+      micButton.disabled = true;
+      micButton.title = "Voice input is not supported in this browser";
+      micButton.setAttribute("aria-label", "Voice input is not supported in this browser");
+    }
+
+    function scrollToLatest() {
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    function addMessage(role, text, options = {}) {
+      const row = document.createElement("div");
+      row.className = `message-row ${role}`;
+      if (role === "assistant") {
+        const avatar = document.createElement("div");
+        avatar.className = "avatar";
+        avatar.textContent = "E";
+        avatar.setAttribute("aria-hidden", "true");
+        row.append(avatar);
+      }
+
+      const bubble = document.createElement("div");
+      bubble.className = `bubble${options.error ? " error" : ""}`;
+      bubble.textContent = text;
+      if (options.loading) {
+        bubble.textContent = "";
+        bubble.classList.add("typing");
+        bubble.setAttribute("aria-label", "Evie is thinking");
+        for (let index = 0; index < 3; index += 1) bubble.append(document.createElement("i"));
+      }
+      if (options.retry) {
+        const retry = document.createElement("button");
+        retry.type = "button";
+        retry.className = "retry";
+        retry.textContent = "Try again";
+        retry.addEventListener("click", () => ask(options.retry, false));
+        bubble.append(document.createElement("br"), retry);
+      }
+      if (options.sources?.length) {
+        const details = document.createElement("details");
+        details.className = "sources";
+        const summary = document.createElement("summary");
+        summary.textContent = `Sources (${options.sources.length})`;
+        details.append(summary);
+        for (const source of options.sources) {
+          const item = document.createElement("div");
+          item.className = "source-item";
+          const category = document.createElement("span");
+          category.className = "source-category";
+          category.textContent = source.category;
+          item.append(category, document.createTextNode(source.text));
+          details.append(item);
+        }
+        bubble.append(details);
+      }
+      row.append(bubble);
+      messages.append(row);
+      scrollToLatest();
+      return bubble;
+    }
+
+    async function ask(rawQuestion, showMessage = true) {
+      const question = rawQuestion.trim();
+      if (!question || sendButton.disabled) return;
+      welcome.hidden = true;
+      if (showMessage) addMessage("user", question);
+      const pending = addMessage("assistant", "", { loading: true });
+      sendButton.disabled = true;
+      micButton.disabled = true;
+      statusLabel.textContent = "Thinking...";
+
+      try {
+        const response = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ question, history }),
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || "Something went wrong.");
+        pending.remove();
+        addMessage("assistant", result.answer, { sources: result.sources });
+        history.push({ role: "user", content: question }, { role: "assistant", content: result.answer });
+        history = history.slice(-6);
+        statusLabel.textContent = "Ready to chat";
+      } catch (error) {
+        pending.remove();
+        addMessage("assistant", error.message, { error: true, retry: question });
+        statusLabel.textContent = "Connection issue";
+      } finally {
+        sendButton.disabled = false;
+        micButton.disabled = !recognition;
+        input.focus();
+      }
+    }
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (isListening) recognition.stop();
+      const question = input.value;
+      if (!question.trim()) return;
+      input.value = "";
+      input.style.height = "auto";
+      ask(question);
+    });
+    micButton.addEventListener("click", () => {
+      if (!recognition || sendButton.disabled) return;
+      if (isListening) {
+        recognition.stop();
+        return;
+      }
+      try {
+        recognition.start();
+      } catch (_error) {
+        statusLabel.textContent = "Microphone is already starting. Try again in a moment.";
+      }
+    });
+    input.addEventListener("input", () => {
+      input.style.height = "auto";
+      input.style.height = `${Math.min(input.scrollHeight, 130)}px`;
+    });
+    input.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" && !event.shiftKey) {
+        event.preventDefault();
+        form.requestSubmit();
+      }
+    });
+    document.querySelectorAll("[data-question]").forEach((button) => {
+      button.addEventListener("click", () => ask(button.dataset.question));
+    });
+    document.querySelector("#new-chat").addEventListener("click", () => {
+      if (isListening) recognition.stop();
+      history = [];
+      messages.replaceChildren(welcome);
+      welcome.hidden = false;
+      input.value = "";
+      statusLabel.textContent = "Ready to chat";
+      input.focus();
+    });
+  </script>
+</body>
+</html>
